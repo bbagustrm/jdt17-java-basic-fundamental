@@ -8,6 +8,15 @@ import org.indivaragroup.type.data.array.TypeDataArray;
 import org.indivaragroup.type.data.primitive.TypeDataNonPrimitive;
 import org.indivaragroup.movie.service.MyFavoritePlayList;
 import org.indivaragroup.house.floor.service.CheckCeramicMaterial;
+import org.indivaragroup.todolist.dto.SubtaskDTO;
+import org.indivaragroup.todolist.dto.TaskDTO;
+import org.indivaragroup.todolist.sample.SampleTasks;
+import org.indivaragroup.todolist.service.ProductivityService;
+import org.indivaragroup.todolist.service.ProgressService;
+import org.indivaragroup.todolist.service.WorkloadService;
+
+import java.time.LocalDate;
+import java.util.List;
 
 public class Main {
 
@@ -81,6 +90,111 @@ public class Main {
         System.out.println();
 
         // 8. to do activity
+        runTodoListSimulation();
 
+    }
+
+    // ===================== TODO LIST SIMULATION =====================
+
+    private static void runTodoListSimulation() {
+        printBanner("TO DO LIST CALCULATION SIMULATION");
+        printTaskOverview();
+
+        ProgressService progressService = new ProgressService();
+        WorkloadService workloadService = new WorkloadService();
+        ProductivityService productivityService = new ProductivityService();
+
+        printSection("1. Progress by Status",
+                "Persen progres tiap task berdasarkan status (Done=100, Ready Review=80, In Progress=50, Open=0, Cancelled=excluded)");
+        progressService.getProgressByStatus();
+
+        printSection("2. Progress by Subtask",
+                "Persen progres tiap task = (subtask done / total subtask) x 100");
+        progressService.getProgressBySubtask();
+
+        printSection("3. Project Progress (Weighted)",
+                "Progress project = sum(weight x statusPercent) / sum(weight); task Cancelled di-skip");
+        progressService.getProjectProgress();
+
+        printSection("4. SLA / Overdue Check (Rule 6)",
+                "Task yang lewat due date dan belum Done -> Overdue. Done/Cancelled tidak dihitung.");
+        progressService.getOverdueTasks();
+
+        printSection("5. Reviewer Approval Check (Rule 8)",
+                "Task ber-status Done WAJIB punya reviewerApproved = TRUE. Lainnya akan tampil sebagai violation.");
+        progressService.getApprovalCheck();
+
+        printSection("6. Assignee Workload",
+                "Total estimated hour per assignee untuk task aktif (Open / In Progress / Ready Review)");
+        workloadService.getAssigneeWorkload();
+
+        printSection("7. Capacity Warning (Rule 7)",
+                "Workload assignee tidak boleh melebihi kapasitas mingguan. Threshold demo = 10 jam/minggu.");
+        workloadService.getCapacityWarning();
+
+        printSection("8. Task Variance",
+                "Variance = actualHour - estimatedHour. Positif = Over Estimate, negatif = Under Estimate.");
+        productivityService.getVariance();
+
+        printSection("9. Task Productivity",
+                "Productivity = (estimatedHour x 100) / actualHour. ActualHour 0 -> Cannot calculate.");
+        productivityService.getProductivity();
+
+        printBanner("END OF SIMULATION");
+    }
+
+    private static void printTaskOverview() {
+        TaskDTO[] tasks = SampleTasks.build();
+        System.out.println("Today: " + LocalDate.now());
+        System.out.println("Sample dataset (" + tasks.length + " tasks):");
+        System.out.println("------------------------------------------------------------");
+        System.out.printf("%-3s %-10s %-7s %-9s %-13s %-10s %-4s %-4s %-4s %-7s%n",
+                "ID", "Project", "Title", "Assignee", "Status", "DueDate", "Est", "Act", "Wgt", "ApprovD");
+        System.out.println("------------------------------------------------------------");
+        for (TaskDTO task : tasks) {
+            String approved;
+            if (task.getReviewerApproved() == null) {
+                approved = "-";
+            } else {
+                approved = task.getReviewerApproved() ? "yes" : "no";
+            }
+            System.out.printf("%-3d %-10s %-7s %-9s %-13s %-10s %-4d %-4d %-4d %-7s%n",
+                    task.getId(),
+                    task.getProjectName(),
+                    task.getTitle(),
+                    task.getAssignee(),
+                    task.getStatus(),
+                    task.getEndDate(),
+                    task.getEstimatedHour(),
+                    task.getActualHour(),
+                    task.getWeight(),
+                    approved);
+            List<SubtaskDTO> subs = task.getSubtasks();
+            if (subs != null && !subs.isEmpty()) {
+                int doneCount = 0;
+                for (SubtaskDTO s : subs) {
+                    if (s.getIsDone() == Boolean.TRUE) {
+                        doneCount++;
+                    }
+                }
+                System.out.println("    subtasks: " + doneCount + "/" + subs.size() + " done");
+            }
+        }
+        System.out.println("------------------------------------------------------------");
+    }
+
+    private static void printBanner(String title) {
+        String line = "============================================================";
+        System.out.println();
+        System.out.println(line);
+        System.out.println("  " + title);
+        System.out.println(line);
+    }
+
+    private static void printSection(String title, String description) {
+        System.out.println();
+        System.out.println("--- " + title + " ---");
+        System.out.println("(" + description + ")");
+        System.out.println();
     }
 }
