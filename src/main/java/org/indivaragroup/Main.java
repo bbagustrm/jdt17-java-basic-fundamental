@@ -4,6 +4,18 @@ import org.indivaragroup.calculation.registration.identity.CalculationRegistrati
 import org.indivaragroup.calculation.report.students.service.ScoringStudents;
 import org.indivaragroup.convertion.data.number.ConvertionNumber;
 import org.indivaragroup.convertion.data.character.ConvertionCharacter;
+import org.indivaragroup.elseIfStatement.ElseIfStatement;
+import org.indivaragroup.expression.Expression;
+import org.indivaragroup.expression.Statement;
+import org.indivaragroup.ifStatement.ifStatement;
+import org.indivaragroup.operator.augmentedAssignment.AugmentedAssignment;
+import org.indivaragroup.operator.bitwiseOperator.BitwiseOperator;
+import org.indivaragroup.operator.booleanOperator.BooleanOperator;
+import org.indivaragroup.operator.compareOperator.CompareOperator;
+import org.indivaragroup.operator.instanceOf.InstanceOf;
+import org.indivaragroup.operator.unaryOperator.UnaryOperator;
+import org.indivaragroup.tugas.Parkir.ParkirApp;
+import org.indivaragroup.tugas.tugasIf.TugasIf;
 import org.indivaragroup.type.data.array.TypeDataArray;
 import org.indivaragroup.type.data.primitive.TypeDataNonPrimitive;
 import org.indivaragroup.movie.service.MyFavoritePlayList;
@@ -14,6 +26,8 @@ import org.indivaragroup.todolist.sample.SampleTasks;
 import org.indivaragroup.todolist.service.ProductivityService;
 import org.indivaragroup.todolist.service.ProgressService;
 import org.indivaragroup.todolist.service.WorkloadService;
+import org.indivaragroup.tugas.creditRumah.CreditRumah;
+
 
 import java.time.LocalDate;
 import java.util.List;
@@ -92,7 +106,118 @@ public class Main {
         // 8. to do activity
         runTodoListSimulation();
 
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 9. augmentedAssignemnt
+        AugmentedAssignment augmentedAssignment = new AugmentedAssignment();
+        augmentedAssignment.getAugmentedAssignment();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 10. Augmented Assignemnt
+        UnaryOperator unaryOperator = new UnaryOperator();
+        unaryOperator.getUnaryOperator();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 11. Compatation Operator
+        CompareOperator compareOperator = new CompareOperator();
+        compareOperator.getCompateOperator();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 12. Bitwise Operator
+        BitwiseOperator bitwiseOperator = new BitwiseOperator();
+        bitwiseOperator.getBitwiseOperator();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 13. Boolean Operator
+        BooleanOperator booleanOperator = new BooleanOperator();
+        booleanOperator.getBooleanOperator();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 13. Boolean Operator
+        InstanceOf instanceOf = new InstanceOf();
+        instanceOf.getInstanceOf();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 14. Expression
+        Expression expression = new Expression();
+        expression.getExpression();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 15. Statement
+        Statement statement = new Statement();
+        statement.getStatement();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 16. If Statement
+        ifStatement ifStatement = new ifStatement();
+        ifStatement.getIfStatement();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 17. Tugas If Statement
+        TugasIf tugasIf = new TugasIf();
+        System.out.println(tugasIf.getKelulusan(30,40,50));
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 18. Else If Statement
+        ElseIfStatement elseIfStatement = new ElseIfStatement();
+        elseIfStatement.getElseIfStatement();
+
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+        // 19. Parkir App
+        ParkirApp parkirApp = new ParkirApp();
+        parkirApp.getHargaParkir();
+
+        // 20. Tugas Credit Rumah
+        CreditRumah creditRumah = new CreditRumah();
+        creditRumah.getStatusCredit();
+
     }
+
+
+
+
+
+
+
+
+
+
+
 
     // ===================== TODO LIST SIMULATION =====================
 
@@ -197,4 +322,6 @@ public class Main {
         System.out.println("(" + description + ")");
         System.out.println();
     }
+
+
 }
